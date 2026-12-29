@@ -17,6 +17,20 @@ export function evaluateShiftWindow(
 ): EvaluatedShift {
   const openSec = timeToSeconds(shift.open_time);
   const onTimeSec = timeToSeconds(shift.on_time_deadline);
+  const closeSec = timeToSeconds(shift.close_deadline || shift.clock_out_time || "23:59");
+
+  const isOvernight = openSec > closeSec;
+  const isAfterClose = isOvernight
+    ? nowSeconds > closeSec && nowSeconds < openSec
+    : nowSeconds > closeSec;
+  if (isAfterClose) {
+    return {
+      ...shift,
+      window_state: "CLOSED",
+      late_minutes: 0,
+      late_seconds: 0,
+    };
+  }
 
   if (openSec > onTimeSec) {
     if (nowSeconds >= openSec || nowSeconds <= onTimeSec) {
@@ -153,6 +167,17 @@ export function computeAttendanceState(
     evaluatedShifts.find((s) => s.id === clockInRecord.shift_id) || null;
 
   if (!clockOutRecord) {
+    if (activeShift?.window_state === "CLOSED") {
+      return {
+        stage: "WORKING",
+        allowedActions: [],
+        activeShift,
+        clockInLockReason: `Batas absen keluar sudah lewat (${formatShortTime(
+          activeShift.close_deadline || activeShift.clock_out_time || "23:59"
+        )} WIB). Hubungi Owner.`,
+        breakStartedAt: null,
+      };
+    }
     return {
       stage: "WORKING",
       allowedActions: ["CLOCK_OUT"],
