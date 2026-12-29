@@ -782,6 +782,8 @@ export default function AdminDashboard() {
           name: "",
           open_time: "07:00",
           on_time_deadline: "07:15",
+          close_deadline: "22:00",
+          clock_out_time: "22:00",
           is_active: true,
         });
       }
@@ -1374,6 +1376,8 @@ export default function AdminDashboard() {
                         name: "",
                         open_time: "07:00",
                         on_time_deadline: "07:15",
+                        close_deadline: "22:00",
+                        clock_out_time: "22:00",
                         is_active: true,
                       });
                     }}
@@ -2001,5 +2005,7 @@ export default function AdminDashboard() {
     </div>
   );
 }
+
+
 
 
