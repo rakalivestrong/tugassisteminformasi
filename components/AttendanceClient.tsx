@@ -1040,7 +1040,9 @@ export default function AttendanceClient() {
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 text-right ${
                             item.status === "TERLAMBAT"
                               ? "bg-red-100 text-red-700"
-                              : "bg-emerald-100 text-emerald-700"
+                              : item.status === "LEMBUR"
+                                ? "bg-violet-100 text-violet-700"
+                                : "bg-emerald-100 text-emerald-700"
                           }`}
                         >
                           {item.status === "TERLAMBAT"
