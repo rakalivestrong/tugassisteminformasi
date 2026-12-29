@@ -1,6 +1,6 @@
 export type AttendanceType = "CLOCK_IN" | "CLOCK_OUT";
 
-export type AttendanceStatus = "TEPAT_WAKTU" | "TERLAMBAT" | "NORMAL";
+export type AttendanceStatus = "TEPAT_WAKTU" | "TERLAMBAT" | "NORMAL" | "LEMBUR";
 
 export type LeaveType = "IZIN" | "SAKIT" | "TUKAR_SHIFT";
 export type LeaveStatus = "PENDING" | "APPROVED" | "REJECTED";

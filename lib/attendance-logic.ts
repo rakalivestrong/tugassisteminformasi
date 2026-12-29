@@ -19,19 +19,6 @@ export function evaluateShiftWindow(
   const onTimeSec = timeToSeconds(shift.on_time_deadline);
   const closeSec = timeToSeconds(shift.close_deadline || shift.clock_out_time || "23:59");
 
-  const isOvernight = openSec > closeSec;
-  const isAfterClose = isOvernight
-    ? nowSeconds > closeSec && nowSeconds < openSec
-    : nowSeconds > closeSec;
-  if (isAfterClose) {
-    return {
-      ...shift,
-      window_state: "CLOSED",
-      late_minutes: 0,
-      late_seconds: 0,
-    };
-  }
-
   if (openSec > onTimeSec) {
     if (nowSeconds >= openSec || nowSeconds <= onTimeSec) {
       return {
@@ -120,7 +107,8 @@ export interface ComputedAttendanceState {
 
 export function computeAttendanceState(
   evaluatedShifts: EvaluatedShift[],
-  todayAttendances: AttendanceRecord[]
+  todayAttendances: AttendanceRecord[],
+  nowSeconds?: number
 ): ComputedAttendanceState {
   const sorted = [...todayAttendances].sort((a, b) =>
     a.server_timestamp.localeCompare(b.server_timestamp)
@@ -167,14 +155,18 @@ export function computeAttendanceState(
     evaluatedShifts.find((s) => s.id === clockInRecord.shift_id) || null;
 
   if (!clockOutRecord) {
-    if (activeShift?.window_state === "CLOSED") {
+    if (
+      activeShift &&
+      nowSeconds !== undefined &&
+      nowSeconds < timeToSeconds(activeShift.close_deadline || activeShift.clock_out_time || "00:00")
+    ) {
       return {
         stage: "WORKING",
         allowedActions: [],
         activeShift,
-        clockInLockReason: `Batas absen keluar sudah lewat (${formatShortTime(
-          activeShift.close_deadline || activeShift.clock_out_time || "23:59"
-        )} WIB). Hubungi Owner.`,
+        clockInLockReason: `Absen keluar dibuka mulai ${formatShortTime(
+          activeShift.close_deadline || activeShift.clock_out_time || "00:00"
+        )} WIB.`,
         breakStartedAt: null,
       };
     }

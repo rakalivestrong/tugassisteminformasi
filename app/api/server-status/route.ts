@@ -134,7 +134,11 @@ export async function GET(request: NextRequest) {
       photo_url: "",
       device_id: "",
     }));
-    const state = computeAttendanceState(evaluatedShifts, todayAttendances);
+    const state = computeAttendanceState(
+      evaluatedShifts,
+      todayAttendances,
+      wib.secondsSinceMidnight
+    );
 
     const hasRegisteredDevice = Boolean(employee.registered_device_id);
     const isDifferentDevice = Boolean(

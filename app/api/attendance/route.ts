@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
-import { getWibParts } from "@/lib/time";
+import { getWibParts, timeToSeconds } from "@/lib/time";
 import { haversineDistanceMeters } from "@/lib/geo";
 import {
   computeAttendanceState,
@@ -268,7 +268,8 @@ export async function POST(request: NextRequest) {
     );
     const currentState = computeAttendanceState(
       evaluatedShifts,
-      todayAttendances
+      todayAttendances,
+      wib.secondsSinceMidnight
     );
 
     if (!currentState.allowedActions.includes(attendanceType)) {
@@ -320,7 +321,10 @@ export async function POST(request: NextRequest) {
       resolvedShiftId =
         currentState.activeShift?.id || clockInRec?.shift_id || null;
       attendanceDate = clockInRec?.attendance_date || wib.dateStr;
-      status = "NORMAL";
+      const normalOutSeconds = timeToSeconds(
+        currentState.activeShift?.clock_out_time || "23:59"
+      );
+      status = wib.secondsSinceMidnight > normalOutSeconds ? "LEMBUR" : "NORMAL";
       lateMinutes = 0;
     }
 
