@@ -123,7 +123,71 @@ button {
     top: 0;
     z-index: 20;
   }
+
+  .admin-shell > div:not(header) {
+    max-width: 1180px !important;
+  }
+
+  .admin-shell .max-w-2xl {
+    max-width: none !important;
+  }
 }
+
+.admin-shell {
+  background: #f4efe8 !important;
+}
+
+.admin-shell > header {
+  background: linear-gradient(115deg, #2b160b 0%, #5b321c 58%, #7b4826 100%) !important;
+  border-bottom: 4px solid #d97706;
+}
+
+.admin-shell nav {
+  padding: 0.35rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(120, 82, 45, 0.14);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgba(78, 45, 24, 0.08);
+}
+
+.admin-shell nav button {
+  border: 0 !important;
+  border-radius: 0.9rem !important;
+  min-height: 2.75rem;
+}
+
+.admin-shell nav button.bg-\[\#4a2c18\] {
+  background: linear-gradient(135deg, #5b321c, #8a4d21) !important;
+  color: white !important;
+}
+
+.admin-shell form,
+.admin-shell main section,
+.admin-shell .bg-white.rounded-2xl {
+  border-radius: 1.25rem !important;
+  box-shadow: 0 14px 35px rgba(78, 45, 24, 0.08) !important;
+}
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  border-radius: 0.85rem !important;
+  min-height: 2.75rem;
+}
+
+.attendance-shell {
+  background: #f4efe8;
+}
+
+.attendance-shell > header {
+  background: linear-gradient(135deg, #2b160b, #70401f) !important;
+  border-bottom: 4px solid #d97706;
+}
+
+.attendance-shell section {
+  border-radius: 1.25rem !important;
+}
+
 
 
 button,
