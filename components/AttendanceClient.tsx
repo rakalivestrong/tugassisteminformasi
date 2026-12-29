@@ -740,7 +740,7 @@ export default function AttendanceClient() {
   }
 
   return (
-    <main className="flex-1 max-w-md mx-auto w-full pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+    <main className="attendance-shell flex-1 max-w-md mx-auto w-full pb-[max(2.5rem,env(safe-area-inset-bottom))]">
       {/* Header */}
       <header className="bg-[#4a2c18] text-amber-50 px-4 sm:px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-6 rounded-b-3xl shadow-md">
         <div className="flex items-center justify-between gap-2.5">

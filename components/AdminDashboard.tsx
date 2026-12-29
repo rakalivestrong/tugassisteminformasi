@@ -900,7 +900,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-dvh bg-[#faf7f2] pb-[max(3rem,env(safe-area-inset-bottom))]">
+    <div className="admin-shell min-h-dvh bg-[#faf7f2] pb-[max(3rem,env(safe-area-inset-bottom))]">
       <header className="bg-[#4a2c18] text-amber-50 px-4 sm:px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">

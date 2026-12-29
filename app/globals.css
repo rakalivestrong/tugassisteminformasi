@@ -62,6 +62,70 @@ button {
   }
 }
 
+/* ponytail: one visual system, no component-library dependency; split into tokens if themes are added. */
+.attendance-shell,
+.admin-shell {
+  color: #292524;
+}
+
+.attendance-shell > header,
+.admin-shell > header {
+  box-shadow: 0 12px 30px rgba(78, 45, 24, 0.16);
+}
+
+.attendance-shell > header {
+  border-radius: 0 0 2rem 2rem;
+}
+
+.attendance-shell section,
+.admin-shell main section,
+.admin-shell form,
+.admin-shell .bg-white.rounded-2xl {
+  box-shadow: 0 8px 24px rgba(41, 24, 13, 0.055);
+  border-color: rgba(120, 113, 108, 0.18);
+}
+
+.attendance-shell section h2,
+.admin-shell section h2,
+.admin-shell form h2 {
+  letter-spacing: -0.01em;
+}
+
+.admin-shell nav button {
+  box-shadow: 0 2px 8px rgba(41, 24, 13, 0.06);
+}
+
+.admin-shell nav button[aria-current="page"] {
+  box-shadow: 0 6px 16px rgba(78, 45, 24, 0.2);
+}
+
+.attendance-shell input,
+.attendance-shell select,
+.attendance-shell textarea,
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+.attendance-shell button:not(:disabled),
+.admin-shell button:not(:disabled) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .attendance-shell {
+    max-width: 34rem;
+  }
+
+  .admin-shell > header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+}
+
+
 button,
 a,
 [role="button"] {
