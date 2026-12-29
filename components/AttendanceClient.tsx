@@ -31,6 +31,7 @@ import {
   formatWibTimestamp,
   getLateSecondsFromRecord,
   getWibParts,
+  timeToSeconds,
 } from "@/lib/time";
 
 const TOKEN_STORAGE_KEY = "coffeeshop_employee_token";
@@ -521,7 +522,14 @@ export default function AttendanceClient() {
               chosenShift.late_minutes
             )}`;
     } else if (activeAction === "CLOCK_OUT") {
-      statusPreview = "NORMAL";
+      const normalOutSeconds = timeToSeconds(
+        chosenShift?.clock_out_time || "23:59"
+      );
+      statusPreview =
+        currentServerDate &&
+        getWibParts(currentServerDate).secondsSinceMidnight > normalOutSeconds
+          ? "LEMBUR"
+          : "NORMAL";
     }
 
     const lines: Array<{ text: string; color: string; bold?: boolean }> = [
